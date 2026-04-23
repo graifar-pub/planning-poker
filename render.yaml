@@ -1,0 +1,39 @@
+# Render Blueprint for Planning Poker.
+#
+# Deploys the Dockerfile as a web service on Render's Free plan.
+#
+# Free plan caveats (by design — not a bug):
+#   - Service spins down after 15 min of no traffic. First visitor after spin-down
+#     waits ~30s for a cold start.
+#   - NO persistent disk. SQLite lives on ephemeral container storage, so session
+#     history is wiped every time the container restarts or redeploys.
+#     That's fine for ad-hoc planning sessions; if you want history across
+#     deploys, upgrade the service to Starter and add a `disks:` block (see below).
+#
+# Once you're ready to pay for persistence, replace `plan: free` with `plan: starter`
+# and uncomment the disks block at the bottom.
+
+services:
+  - type: web
+    name: planning-poker
+    runtime: docker
+    plan: free
+    region: frankfurt           # change to oregon/singapore/ohio/virginia if you prefer
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeploy: true            # redeploy automatically on every push to the default branch
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOSTNAME
+        value: 0.0.0.0
+      # On free, /data is ephemeral but still writable by the `poker` user
+      # because the Dockerfile creates it and chowns it. No disk attached here.
+      - key: POKER_DATA_DIR
+        value: /data
+    # --- uncomment on paid plan to persist SQLite across deploys ---
+    # disks:
+    #   - name: poker-data
+    #     mountPath: /data
+    #     sizeGB: 1

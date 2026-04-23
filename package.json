@@ -1,0 +1,23 @@
+{
+  "name": "planning-poker",
+  "version": "1.0.0",
+  "description": "Lightweight planning poker / story-point voting web app for Agile teams.",
+  "private": true,
+  "scripts": {
+    "dev": "NODE_ENV=development node server.js",
+    "build": "next build",
+    "start": "NODE_ENV=production node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "nanoid": "^3.3.7",
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "socket.io": "^4.7.5",
+    "socket.io-client": "^4.7.5"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

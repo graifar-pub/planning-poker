@@ -1,0 +1,18 @@
+services:
+  poker:
+    build: .
+    image: planning-poker:latest
+    container_name: planning-poker
+    ports:
+      - "3000:3000"
+    volumes:
+      # Persist session data across container restarts.
+      - poker-data:/data
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      # Override this if you sit behind a reverse proxy on a non-default port:
+      # PORT: 3000
+
+volumes:
+  poker-data:
